@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+    <Appenders>
+        <!-- Console -->
+        <Console name="Console" target="SYSTEM_OUT">
+            <PatternLayout pattern="[%d{HH:mm:ss,SSS}] %p [%c: %L] %m%n"/>
+        </Console>
+
+        <!-- File -->
+        <RollingFile name="File" fileName="hibernate.log"
+                     filePattern="hibernate-%d{MM-dd-yyyy}-%i.log.gz">
+            <PatternLayout pattern="[%d{HH:mm:ss,SSS}] %p [%c: %L] %m%n"/>
+            <Policies>
+                <SizeBasedTriggeringPolicy size="10 MB"/>
+            </Policies>
+            <DefaultRolloverStrategy max="10"/>
+        </RollingFile>
+    </Appenders>
+
+    <Loggers>
+        <Root level="info">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="File"/>
+        </Root>
+    </Loggers>
+</Configuration>
